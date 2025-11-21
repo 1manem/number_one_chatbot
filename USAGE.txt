@@ -1,0 +1,38 @@
+number_one_chatbot — Quick Start (Standalone Chatbot)
+
+Prerequisites:
+- Node.js (16+)
+- (Optional) Hugging Face account + token OR OpenAI API key for real model replies
+
+Install & run (echo fallback):
+1. Open PowerShell and navigate to the project:
+   cd 'C:\Users\William\Downloads\number_one_chatbot'
+2. Install dependencies:
+   npm install
+3. Start the server (echo fallback if no keys are set):
+   npm start
+4. Open the chat UI in a browser:
+   http://localhost:3001/chat
+
+Enable OpenAI (if you have a key):
+1. Set the env var and start:
+   $env:OPENAI_API_KEY = 'sk_...'
+   npm start
+- The server will call OpenAI chat completions when this variable is present.
+
+Enable Hugging Face (free route):
+1. Create a token at https://huggingface.co/settings/tokens (Inference API / read scope).
+2. Set env vars and start (example):
+   $env:HUGGINGFACE_API_KEY = 'hf_...'
+   $env:HUGGINGFACE_MODEL = 'google/flan-t5-base'  # optional (try small/base/large)
+   npm start
+3. Test with PowerShell:
+   Invoke-RestMethod -Uri 'http://localhost:3001/api/chat' -Method Post -Body (@{message='Hello'} | ConvertTo-Json) -ContentType 'application/json'
+
+Notes:
+- If neither provider is configured (no env keys), the server returns an echo: `Echo: <your message>`.
+- Default port: 3001. Change with `PORT` env var if needed.
+- Some Hugging Face models may be gated or slow; try smaller models for faster responses.
+
+Security:
+- Do not commit API keys to the repo. Use environment variables or a secrets manager.
